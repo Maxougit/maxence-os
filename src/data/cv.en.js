@@ -721,7 +721,7 @@ export const skillsData = {
     {
       Name: 'Maxadev — Freelance & consultant',
       Details: [
-        'Sole trader (auto-entrepreneur) — software engineer (since Aug. 2025)',
+        'Freelance software engineer and consultant (since Aug. 2025)',
         'Software consulting and development — maxadev.fr',
       ],
     },
