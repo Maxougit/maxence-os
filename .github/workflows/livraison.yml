@@ -1,0 +1,59 @@
+name: Livraison du CV
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: livraison-cv
+  cancel-in-progress: false
+jobs:
+  livraison:
+    name: CV / archive de livraison
+    # Seuls les push du propriétaire sur master produisent l'archive que l'agent de sites-vitrines installe.
+    if: >-
+      github.ref == 'refs/heads/master' && github.repository == 'Maxougit/maxence-os' &&
+      github.actor == 'Maxougit' && github.triggering_actor == 'Maxougit'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Construire l'image AMD64 de la révision
+        # Valeurs publiques, inlinées par Next au build : variables du dépôt, pas des secrets.
+        env:
+          ANALYTICS_HOST: ${{ vars.NEXT_PUBLIC_MAXA_ANALYTICS_HOST }}
+          ANALYTICS_SITE_ID: ${{ vars.NEXT_PUBLIC_MAXA_ANALYTICS_SITE_ID }}
+        run: |
+          test -n "$ANALYTICS_HOST" && test -n "$ANALYTICS_SITE_ID"
+          docker build --platform linux/amd64 \
+            --build-arg NEXT_PUBLIC_MAXA_ANALYTICS_HOST="$ANALYTICS_HOST" \
+            --build-arg NEXT_PUBLIC_MAXA_ANALYTICS_SITE_ID="$ANALYTICS_SITE_ID" \
+            --build-arg BUILD_NODE_OPTIONS=--max-old-space-size=4096 \
+            --label org.opencontainers.image.revision="$GITHUB_SHA" \
+            -t "cv:$GITHUB_SHA" .
+      - name: Démarrer l'image et contrôler les pages
+        run: |
+          docker run -d --name essai --read-only --tmpfs /tmp \
+            --tmpfs /app/.next/cache:rw,size=64m,mode=1777 -p 127.0.0.1:3000:3000 "cv:$GITHUB_SHA"
+          for _ in $(seq 1 30); do curl -fsS -o /dev/null http://127.0.0.1:3000/fr && break; sleep 2; done
+          curl -fsS -o /dev/null http://127.0.0.1:3000/fr
+          curl -fsS -o /dev/null http://127.0.0.1:3000/en
+          docker rm -f essai
+      - name: Préparer la livraison hors ligne
+        run: |
+          bash -n ops/install.sh
+          mkdir dist
+          cp ops/install.sh dist/
+          docker save "cv:$GITHUB_SHA" | gzip > dist/web.tar.gz
+          cd dist
+          sha256sum web.tar.gz install.sh > SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: cv-${{ github.sha }}
+          path: dist/
+          retention-days: 3
+          compression-level: 0
+          if-no-files-found: error
