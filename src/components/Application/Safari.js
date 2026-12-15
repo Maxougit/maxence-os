@@ -127,7 +127,7 @@ const prettyUrl = (url, home, cvPdfPath, cvPdfLabel) => {
 
 /**
  * Safari : chrome de navigateur (adresse, historique, reload), page de
- * démarrage avec favoris, embed réel des sites (Maxadev, OpenStreetMap, PDF)
+ * démarrage avec favoris, embed réel des sites (MaxaDev, OpenStreetMap, PDF)
  * et carte LinkedIn intégrée (LinkedIn interdit le framing).
  */
 const Safari = ({ initialUrl, navRef, openExternal }) => {
@@ -283,7 +283,7 @@ const StartPage = ({ onOpen }) => {
 
   // Libellés/URL par identifiant de favori, fusionnés avec l'apparence figée.
   const content = {
-    maxadev: { label: 'Maxadev', url: MAXADEV_URL },
+    maxadev: { label: 'MaxaDev', url: MAXADEV_URL },
     linkedin: { label: 'LinkedIn', url: cv.profile.linkedin },
     reims: { label: t('favReims'), url: REIMS_MAP },
     cv: { label: t('favCv'), url: fs.FILES.cvPdf.path },
@@ -402,7 +402,7 @@ const MaxadevFrame = ({ url, openExternal }) => {
         key={retry}
         className={styles.frame}
         src={url}
-        title="Maxadev"
+        title="MaxaDev"
         sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
       />
 

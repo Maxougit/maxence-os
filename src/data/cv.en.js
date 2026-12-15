@@ -1,17 +1,17 @@
 // Miroir anglais de cv.js — mêmes exports, mêmes structures ; seul le texte visible est traduit.
 
-import { SITE_URL } from './cv';
+import { SITE_URL, profile as frProfile } from './cv';
 
 export { SITE_URL };
 
 export const profile = {
   name: 'Maxence Leroux',
-  jobTitle: 'Software Engineer — Freelance (Maxadev)',
+  jobTitle: 'Software Engineer — Freelance (MaxaDev)',
   description:
-    'Software engineer, CESI graduate (2025), freelancing through Maxadev. Specialized in generative AI, micro-services architecture and DevOps (Kubernetes, CI/CD). Currently AI & DevOps LeadDev engineer at ArcelorMittal Distribution Solutions.',
+    'Software engineer, CESI graduate (2025), freelancing through MaxaDev. Specialized in generative AI, micro-services architecture and DevOps (Kubernetes, CI/CD). Currently AI & DevOps LeadDev engineer at ArcelorMittal Distribution Solutions.',
   email: 'contact@maxenceleroux.fr',
   linkedin: 'https://www.linkedin.com/in/maxence-leroux123/',
-  website: 'https://maxadev.fr',
+  website: frProfile.website,
   location: 'Reims, France',
   photo: '/images/portrait.jpg',
 };
@@ -154,12 +154,12 @@ Control Center, terminal with easter eggs (try "snake").`,
   },
   {
     slug: 'maxadev',
-    name: 'Maxadev — website & technical blog.md',
-    title: 'Maxadev — my freelance business website',
-    website: 'https://maxadev.fr',
-    content: `# Maxadev — my freelance business website
+    name: 'MaxaDev — website & technical blog.md',
+    title: 'MaxaDev — my freelance business website',
+    website: profile.website,
+    content: `# MaxaDev — my freelance business website
 
-The showcase site and technical blog of Maxadev, my freelance brand:
+The showcase site and technical blog of MaxaDev, my freelance brand:
 services, in-depth articles and a direct way to get in touch.
 It is also the site displayed inside the Safari app of this resume.
 
@@ -186,9 +186,9 @@ rendering.
   {
     slug: 'octopus',
     name: 'Octopus — sales chatbot.md',
-    title: 'Octopus — AI sales agent (Maxadev)',
+    title: 'Octopus — AI sales agent (MaxaDev)',
     featured: true,
-    content: `# Octopus — AI sales agent (Maxadev)
+    content: `# Octopus — AI sales agent (MaxaDev)
 
 Conversational sales cockpit built on the **Quotes Automation**
 foundation: where the pipeline handles requests received by e-mail
@@ -593,7 +593,7 @@ export const aboutText = `Hi, I'm ${profile.name} 👋
 ${profile.description}
 
 — Based in Reims, France
-— Freelance through Maxadev: https://maxadev.fr
+— Freelance through MaxaDev: ${profile.website}
 — Contact: ${profile.email}
 — LinkedIn: ${profile.linkedin}
 
@@ -719,7 +719,7 @@ export const skillsData = {
       ],
     },
     {
-      Name: 'Maxadev — Freelance & consultant',
+      Name: 'MaxaDev — Freelance & consultant',
       Details: [
         'Freelance software engineer and consultant (since Aug. 2025)',
         'Software consulting and development — maxadev.fr',

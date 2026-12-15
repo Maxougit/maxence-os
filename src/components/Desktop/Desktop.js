@@ -706,7 +706,7 @@ export default function Desktop() {
         items: [
           { id: 'mail', title: tCommon('contactMe'), subtitle: profile.email, icon: iconBox(<MailIcon />), run: () => api.openLink(`mailto:${profile.email}`) },
           { id: 'linkedin', title: 'LinkedIn', subtitle: 'maxence-leroux123', icon: iconBox(<LinkedInIcon />), run: () => api.openSafari(profile.linkedin) },
-          { id: 'maxadev', title: 'Maxadev', subtitle: tSpot('subtitleMaxadev'), icon: iconBox(<SafariIcon />), run: () => api.openSafari(profile.website) },
+          { id: 'maxadev', title: 'MaxaDev', subtitle: tSpot('subtitleMaxadev'), icon: iconBox(<SafariIcon />), run: () => api.openSafari(profile.website) },
         ],
       },
     ];

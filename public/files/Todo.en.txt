@@ -4,7 +4,7 @@ TODO — Maxence
 Done
   [x] Computer engineering degree — CESI (2025)
   [x] Publish a scientific paper — CONFERE 2024, Porto
-  [x] Start Maxadev, my freelance business
+  [x] Start MaxaDev, my freelance business
   [x] Build a homelab and run my own LLMs on it
   [x] Rebuild this CV as a macOS desktop
 

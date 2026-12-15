@@ -2,12 +2,12 @@ export const SITE_URL = 'https://cv.maxenceleroux.fr';
 
 export const profile = {
   name: 'Maxence Leroux',
-  jobTitle: 'Ingénieur informatique — Freelance (Maxadev)',
+  jobTitle: 'Ingénieur informatique — Freelance (MaxaDev)',
   description:
-    "Ingénieur informatique diplômé du CESI (2025), freelance via Maxadev. Spécialisé en IA générative, architecture micro-services et DevOps (Kubernetes, CI/CD). Actuellement ingénieur LeadDev IA & DevOps chez ArcelorMittal Distribution Solutions.",
+    "Ingénieur informatique diplômé du CESI (2025), freelance via MaxaDev. Spécialisé en IA générative, architecture micro-services et DevOps (Kubernetes, CI/CD). Actuellement ingénieur LeadDev IA & DevOps chez ArcelorMittal Distribution Solutions.",
   email: 'contact@maxenceleroux.fr',
   linkedin: 'https://www.linkedin.com/in/maxence-leroux123/',
-  website: 'https://maxadev.fr',
+  website: 'https://www.maxadev.fr',
   location: 'Reims, France',
   photo: '/images/portrait.jpg',
 };
@@ -149,12 +149,12 @@ Control Center, terminal avec easter eggs (essayez « snake »).`,
   },
   {
     slug: 'maxadev',
-    name: 'Maxadev — site & blog technique.md',
-    title: 'Maxadev — le site de mon activité freelance',
-    website: 'https://maxadev.fr',
-    content: `# Maxadev — le site de mon activité freelance
+    name: 'MaxaDev — site & blog technique.md',
+    title: 'MaxaDev — le site de mon activité freelance',
+    website: profile.website,
+    content: `# MaxaDev — le site de mon activité freelance
 
-Le site vitrine et le blog technique de Maxadev, ma marque de freelance :
+Le site vitrine et le blog technique de MaxaDev, ma marque de freelance :
 présentation des offres, articles de fond et prise de contact directe.
 C'est aussi le site qui s'affiche dans l'app Safari de ce CV.
 
@@ -181,9 +181,9 @@ des articles est converti puis **assaini côté serveur** avant rendu.
   {
     slug: 'octopus',
     name: 'Octopus — chatbot commercial.md',
-    title: 'Octopus — agent commercial IA (Maxadev)',
+    title: 'Octopus — agent commercial IA (MaxaDev)',
     featured: true,
-    content: `# Octopus — agent commercial IA (Maxadev)
+    content: `# Octopus — agent commercial IA (MaxaDev)
 
 Cockpit commercial conversationnel bâti sur le socle de
 **Quotes Automation** : là où le pipeline traite les demandes reçues
@@ -589,7 +589,7 @@ export const aboutText = `Bonjour, je suis ${profile.name} 👋
 ${profile.description}
 
 — Basé à Reims, France
-— Freelance via Maxadev : https://maxadev.fr
+— Freelance via MaxaDev : ${profile.website}
 — Contact : ${profile.email}
 — LinkedIn : ${profile.linkedin}
 
@@ -715,7 +715,7 @@ export const skillsData = {
       ],
     },
     {
-      Name: 'Maxadev — Freelance & consultant',
+      Name: 'MaxaDev — Freelance & consultant',
       Details: [
         'Ingénieur logiciel et consultant indépendant (depuis août 2025)',
         'Conseil et développement de logiciels — maxadev.fr',

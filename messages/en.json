@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Maxence Leroux — Freelance Software & DevOps Engineer",
-    "description": "Interactive resume of Maxence Leroux, freelance software engineer (Maxadev): GenAI, DevOps, Kubernetes, micro-services. Experience at ArcelorMittal & Stellantis.",
+    "description": "Interactive resume of Maxence Leroux, freelance software engineer (MaxaDev): GenAI, DevOps, Kubernetes, micro-services. Experience at ArcelorMittal & Stellantis.",
     "ogLocale": "en_US"
   },
   "cvPage": {
@@ -266,14 +266,14 @@
     "errorNotFound": "zsh: command not found: {cmd} — try “help”",
     "whoamiName": "Name",
     "whoamiJob": "Job",
-    "whoamiJobValue": "Freelance software engineer — Maxadev",
+    "whoamiJobValue": "Freelance software engineer — MaxaDev",
     "whoamiEducation": "Education",
     "whoamiEducationValue": "CESI engineering degree (2025)",
     "help": "Commands: whoami, ls, about, contact, linkedin, maxadev, neofetch, snake, clear, easter_egg",
-    "about": "I am Maxence, a software engineer specialized in GenAI, microservices architecture and DevOps. Currently LeadDev AI & DevOps at ArcelorMittal, freelancing via Maxadev.",
+    "about": "I am Maxence, a software engineer specialized in GenAI, microservices architecture and DevOps. Currently LeadDev AI & DevOps at ArcelorMittal, freelancing via MaxaDev.",
     "easterEgg": "You found an easter egg! 🥚 (also try “snake”)",
     "contact": "You can contact me at contact@maxenceleroux.fr",
-    "maxadev": "Freelance & consulting: https://maxadev.fr",
+    "maxadev": "Freelance & consulting: https://www.maxadev.fr",
     "snakeStart": "Starting snake... Arrow keys or WASD to move, Esc to quit.",
     "snakeQuit": "Game quit — score: {score}",
     "snakeGameOver": "Game over! Final score: {score}"

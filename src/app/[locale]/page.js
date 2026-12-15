@@ -56,7 +56,7 @@ export default async function Home({ params }) {
       email: `mailto:${profile.email}`,
       image: `${SITE_URL}${profile.photo}`,
       url: SITE_URL,
-      sameAs: [profile.linkedin, profile.website],
+      sameAs: [profile.linkedin],
       address: {
         '@type': 'PostalAddress',
         addressLocality: 'Reims',
@@ -67,7 +67,12 @@ export default async function Home({ params }) {
         name: 'CESI',
       },
       worksFor: [
-        { '@type': 'Organization', name: 'Maxadev', url: profile.website },
+        {
+          '@type': 'Organization',
+          '@id': `${profile.website}/#organization`,
+          name: 'MaxaDev',
+          url: profile.website,
+        },
         { '@type': 'Organization', name: 'ArcelorMittal Distribution Solutions' },
       ],
       knowsLanguage: languages.map((l) => l.name),
@@ -321,7 +326,7 @@ export default async function Home({ params }) {
             </li>
             <li>
               {t('freelanceLabel')}{' '}
-              <a href={profile.website} rel="me noopener" className="text-blue-400 hover:underline">
+              <a href={profile.website} className="text-blue-400 hover:underline">
                 maxadev.fr
               </a>
             </li>

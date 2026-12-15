@@ -4,7 +4,7 @@ TODO — Maxence
 Fait
   [x] Diplôme d'ingénieur informatique — CESI (2025)
   [x] Publier un article scientifique — CONFERE 2024, Porto
-  [x] Créer Maxadev, mon activité freelance
+  [x] Créer MaxaDev, mon activité freelance
   [x] Monter un homelab et y faire tourner mes propres LLM
   [x] Refaire ce CV en version macOS
 
