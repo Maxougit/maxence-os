@@ -16,6 +16,7 @@ import ContextMenu from '@/components/ContextMenu/ContextMenu';
 
 import { buildApps, appIdForFile, sizeForFile, buildDockItems } from './appRegistry';
 import { useSiteData } from '@/data/SiteDataProvider';
+import { TABLOKO } from '@/data/tabloko';
 import {
   FinderIcon,
   TerminalAppIcon,
@@ -93,13 +94,12 @@ export default function Desktop() {
   const [spotlightOpen, setSpotlightOpen] = useState(false);
   const [controlCenterOpen, setControlCenterOpen] = useState(false);
   const [contextMenu, setContextMenu] = useState(null);
-  const [notificationVisible, setNotificationVisible] = useState(false);
+  const [welcome, setWelcome] = useState('pending');
   const [selectedIcon, setSelectedIcon] = useState(null);
   const [bouncingId, setBouncingId] = useState(null);
   const [isMobile, setIsMobile] = useState(false);
   const [cvOpen, setCvOpen] = useState(false);
 
-  const notificationShown = useRef(false);
   const bounceTimer = useRef(null);
   const bounceSeenRef = useRef(new Set());
 
@@ -157,13 +157,18 @@ export default function Desktop() {
       else window.open(href, '_blank', 'noopener');
     };
 
-    self.openSpotlight = () => setSpotlightOpen(true);
+    self.openSpotlight = () => {
+      setWelcome('dismissed');
+      setSpotlightOpen(true);
+    };
 
     self.openSafari = (url) => self.openApp('safari', { url });
 
     self.openApp = (appId, options = {}) => {
       const app = apps[appId];
       if (!app) return;
+      // Ne pas masquer les commandes de la première fenêtre avec le message de bienvenue.
+      setWelcome('dismissed');
       const instanceId = options.instanceId || appId;
 
       // Navigation d'un Safari déjà ouvert (auto-garde : no-op s'il est fermé,
@@ -339,13 +344,10 @@ export default function Desktop() {
   }, [lockState]);
 
   useEffect(() => {
-    if (lockState !== 'unlocked' || notificationShown.current) return;
-    const timer = setTimeout(() => {
-      notificationShown.current = true;
-      setNotificationVisible(true);
-    }, 1300);
+    if (lockState !== 'unlocked' || welcome !== 'pending') return;
+    const timer = setTimeout(() => setWelcome('visible'), 1300);
     return () => clearTimeout(timer);
-  }, [lockState]);
+  }, [lockState, welcome]);
 
   // ------------------------------------------------------------------
   // Raccourcis clavier globaux
@@ -387,7 +389,10 @@ export default function Desktop() {
       e.preventDefault();
       if (e.repeat) return;
 
-      if (key === 'k') setSpotlightOpen((open) => !open);
+      if (key === 'k') {
+        setWelcome('dismissed');
+        setSpotlightOpen((open) => !open);
+      }
       if (key === 'n') openNewFinder();
       if (key === 'o') api.openFile(FILES.cvPdf);
       if ((key === 'h' || key === 'm') && focusedWindow) {
@@ -602,7 +607,7 @@ export default function Desktop() {
         label: tMenu('help.title'),
         items: [
           { label: tMenu('help.osHelp'), onSelect: () => api.openApp('about') },
-          { label: tMenu('help.search'), shortcut: '⌘K', onSelect: () => setSpotlightOpen(true) },
+          { label: tMenu('help.search'), shortcut: '⌘K', onSelect: api.openSpotlight },
           { divider: true },
           {
             label: tMenu('help.viewCvText'),
@@ -673,7 +678,9 @@ export default function Desktop() {
           id: `file-${file.id}`,
           title: file.name,
           subtitle: file.size,
-          icon: iconBox(<FileIcon extension={file.extension} />),
+          icon: iconBox(file.icon
+            ? <Image src={file.icon} width={28} height={28} alt="" />
+            : <FileIcon extension={file.extension} />),
           run: () => api.openFile(file),
         })),
       },
@@ -707,6 +714,7 @@ export default function Desktop() {
           { id: 'mail', title: tCommon('contactMe'), subtitle: profile.email, icon: iconBox(<MailIcon />), run: () => api.openLink(`mailto:${profile.email}`) },
           { id: 'linkedin', title: 'LinkedIn', subtitle: 'maxence-leroux123', icon: iconBox(<LinkedInIcon />), run: () => api.openSafari(profile.linkedin) },
           { id: 'maxadev', title: 'MaxaDev', subtitle: tSpot('subtitleMaxadev'), icon: iconBox(<SafariIcon />), run: () => api.openSafari(profile.website) },
+          { id: 'tabloko', title: 'Tabloko', subtitle: tSpot('subtitleTabloko'), icon: iconBox(<SafariIcon />), run: () => api.openSafari(TABLOKO.website) },
         ],
       },
     ];
@@ -779,6 +787,7 @@ export default function Desktop() {
     if (id === 'linkedin') api.openSafari(profile.linkedin);
     if (id === 'mail') api.openLink(`mailto:${profile.email}`);
     if (id === 'maxadev') api.openSafari(profile.website);
+    if (id === 'tabloko') api.openSafari(TABLOKO.website);
   };
 
   const wallpaper = WALLPAPERS[wallpaperIndex];
@@ -798,7 +807,7 @@ export default function Desktop() {
         <>
           <MenuBar
             menus={menus}
-            onOpenSpotlight={() => setSpotlightOpen(true)}
+            onOpenSpotlight={api.openSpotlight}
             onToggleControlCenter={() => setControlCenterOpen((open) => !open)}
             controlCenterOpen={controlCenterOpen}
           />
@@ -881,7 +890,7 @@ export default function Desktop() {
         <Spotlight sources={spotlightSources} onClose={() => setSpotlightOpen(false)} />
       )}
 
-      {notificationVisible && (
+      {welcome === 'visible' && (
         <Notification
           appName="Maxence OS"
           title={tNotif('welcomeTitle')}
@@ -896,7 +905,7 @@ export default function Desktop() {
             />
           }
           onAction={() => api.openFile(FILES.cvPdf)}
-          onDismiss={() => setNotificationVisible(false)}
+          onDismiss={() => setWelcome('dismissed')}
         />
       )}
 

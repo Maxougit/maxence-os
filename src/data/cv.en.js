@@ -1,6 +1,7 @@
 // Miroir anglais de cv.js — mêmes exports, mêmes structures ; seul le texte visible est traduit.
 
 import { SITE_URL, profile as frProfile } from './cv';
+import { TABLOKO } from './tabloko';
 
 export { SITE_URL };
 
@@ -182,6 +183,31 @@ rendering.
 - Next.js (App Router) + TypeScript + Tailwind CSS
 - Embedded SQLite, sanitised Markdown rendering
 - Self-hosted and containerised, behind a reverse proxy`,
+  },
+  {
+    ...TABLOKO,
+    title: 'Tabloko — shared-screen party games',
+    content: `# Tabloko — shared-screen party games
+
+I built **Tabloko** for game nights with friends around the TV.
+Players scan a QR code and use their phones to draw, vote or play
+cards without installing an app or creating an account.
+
+## One board, a different hand for each player
+In **Pioche d’enfer**, everyone sees the last card played on the TV.
+Each player sees their own hand on their phone. I separated the game
+rules from the interface so both views stay in sync using the same
+game state.
+
+## What if the host’s phone runs out of battery?
+Each device keeps a copy of the game state. If the host disconnects,
+another device takes over. Players keep their scores and pick up
+where they left off.
+
+## Technical choices
+- Game engine in **TypeScript** and interfaces built with **Preact**
+- Direct **WebRTC** connections and a **WebSocket** relay built with Node.js
+- Shared game logic across the web, iOS, Android and TV apps`,
   },
   {
     slug: 'octopus',
@@ -594,6 +620,7 @@ ${profile.description}
 
 — Based in Reims, France
 — Freelance through MaxaDev: ${profile.website}
+— Tabloko · Party games · ${TABLOKO.website}
 — Contact: ${profile.email}
 — LinkedIn: ${profile.linkedin}
 

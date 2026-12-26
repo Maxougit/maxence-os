@@ -81,7 +81,9 @@ const SearchGlyph = () => (
 const SPECIAL_VIEWS = {
   recents: { labelKey: 'sidebarRecents', items: (fs) => fs.allFiles() },
   desktop: { labelKey: 'sidebarDesktop', items: (fs) => fs.DESKTOP_FILES },
+  personal: { labelKey: 'tagPersonal', items: (fs) => fs.allFiles().filter((file) => file.personal) },
 };
+const PERSONAL_VIEW = { type: 'special', id: 'personal' };
 
 // Clés de traduction de la colonne « Type », indexées par extension.
 const KIND_KEYS = {
@@ -180,8 +182,8 @@ const Finder = ({ openFile, initialFolder }) => {
   const renderIcon = (item, size) =>
     item.type === 'folder' ? (
       <FolderIcon />
-    ) : item.extension === 'jpg' && item.path ? (
-      <img src={item.path} alt="" className={styles.gridThumb} style={size ? { maxWidth: size, maxHeight: size } : undefined} />
+    ) : item.icon || (item.extension === 'jpg' && item.path) ? (
+      <img src={item.icon || item.path} alt="" className={styles.gridThumb} style={size ? { maxWidth: size, maxHeight: size } : undefined} />
     ) : (
       <FileIcon extension={item.extension} />
     );
@@ -208,6 +210,7 @@ const Finder = ({ openFile, initialFolder }) => {
     view: { type: 'folder', name: rootFolderName(fs, key) },
   });
 
+  const projects = folderEntry('projects');
   const sidebarFavorites = [
     {
       id: 'recents',
@@ -224,14 +227,14 @@ const Finder = ({ openFile, initialFolder }) => {
     },
     folderEntry('documents'),
     folderEntry('images'),
-    folderEntry('projects'),
+    projects,
     folderEntry('publications'),
   ];
 
-  const isActive = (entry) =>
-    entry.view &&
-    ((entry.view.type === 'special' && current.type === 'special' && current.id === entry.view.id) ||
-      (entry.view.type === 'folder' && current.type === 'folder' && current.name === entry.view.name));
+  const isActive = (view) =>
+    view?.type === current.type &&
+    (view.type === 'special' ? current.id === view.id : current.name === view.name);
+  const personal = isActive(PERSONAL_VIEW);
 
   return (
     <div className={styles.finder}>
@@ -241,7 +244,7 @@ const Finder = ({ openFile, initialFolder }) => {
           <button
             key={entry.id}
             type="button"
-            className={`${styles.sidebarItem} ${isActive(entry) ? styles.active : ''}`}
+            className={`${styles.sidebarItem} ${isActive(entry.view) ? styles.active : ''}`}
             disabled={entry.disabled}
             onClick={() => entry.view && navigate(entry.view)}
           >
@@ -268,10 +271,16 @@ const Finder = ({ openFile, initialFolder }) => {
         {[
           ['#ff453a', 'tagUrgent'],
           ['#ff9f0a', 'tagFreelance'],
-          ['#30d158', 'tagPersonal'],
+          ['#30d158', 'tagPersonal', PERSONAL_VIEW],
           ['#0a84ff', 'tagCv'],
-        ].map(([color, key]) => (
-          <button key={key} type="button" className={styles.sidebarItem} disabled>
+        ].map(([color, key, view]) => (
+          <button
+            key={key}
+            type="button"
+            className={`${styles.sidebarItem} ${isActive(view) ? styles.active : ''}`}
+            disabled={!view}
+            onClick={() => view && navigate(view)}
+          >
             <span className={styles.tagDot} style={{ background: color }} />
             {t(key)}
           </button>
@@ -332,6 +341,17 @@ const Finder = ({ openFile, initialFolder }) => {
               spellCheck={false}
             />
           </label>
+          {(personal || isActive(projects.view)) && (
+            <button
+              type="button"
+              className={styles.personalFilter}
+              aria-pressed={personal}
+              onClick={() => navigate(personal ? projects.view : PERSONAL_VIEW)}
+            >
+              <span className={styles.tagDot} style={{ background: '#30d158' }} />
+              {t('tagPersonal')}
+            </button>
+          )}
         </div>
 
         <div className={styles.content} onClick={() => setSelected(null)}>

@@ -106,7 +106,12 @@ export const buildApps = ({ t, fs }) => ({
     defaultSize: { width: 900, height: 620 },
     title: () => 'Safari',
     render: (api, options) => (
-      <Safari initialUrl={options?.url} navRef={api.safariNav} openExternal={api.openLink} />
+      <Safari
+        initialUrl={options?.url}
+        navRef={api.safariNav}
+        openExternal={api.openLink}
+        openFile={api.openFile}
+      />
     ),
   },
   about: {

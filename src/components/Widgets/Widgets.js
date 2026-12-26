@@ -1,5 +1,6 @@
 'use client';
 import React from 'react';
+import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import styles from './Widgets.module.css';
 import { useSiteData } from '@/data/SiteDataProvider';
@@ -120,6 +121,24 @@ const SHORTCUTS = [
       </svg>
     ),
   },
+  {
+    id: 'tabloko',
+    background: 'linear-gradient(110deg, #0f1220 40%, #282c52)',
+    glyph: (
+      <svg viewBox="0 0 48 32" fill="#0f1220" aria-hidden="true">
+        <g transform="rotate(-16 14 14)">
+          <rect x="3" y="3" width="21" height="21" rx="5" fill="#ffb020" />
+          <circle cx="9" cy="9" r="2" /><circle cx="18" cy="18" r="2" />
+        </g>
+        <g transform="rotate(13 33 18)">
+          <rect x="22" y="7" width="22" height="22" rx="5" fill="#3ddba4" />
+          <circle cx="28" cy="13" r="2" /><circle cx="38" cy="13" r="2" />
+          <circle cx="33" cy="18" r="2" />
+          <circle cx="28" cy="23" r="2" /><circle cx="38" cy="23" r="2" />
+        </g>
+      </svg>
+    ),
+  },
 ];
 
 /**
@@ -149,6 +168,7 @@ const Widgets = ({ onShortcut }) => {
     linkedin: 'LinkedIn',
     mail: tCommon('contactMe'),
     maxadev: 'maxadev.fr',
+    tabloko: <Image src="/images/projects/tabloko/logo.svg" width={80} height={17} alt="Tabloko" />,
   };
 
   if (!now) return null;
@@ -190,7 +210,7 @@ const Widgets = ({ onShortcut }) => {
             <button
               key={shortcut.id}
               type="button"
-              className={styles.shortcut}
+              className={`${styles.shortcut} ${shortcut.id === 'tabloko' ? styles.tabloko : ''}`}
               style={{ background: shortcut.background }}
               onClick={() => onShortcut(shortcut.id)}
             >

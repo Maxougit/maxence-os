@@ -4,6 +4,8 @@ import Image from 'next/image';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { useTranslations } from 'next-intl';
+import Tabloko from '@/components/Tabloko/Tabloko';
+import { TABLOKO } from '@/data/tabloko';
 import styles from './Viewer.module.css';
 
 const textStyle = {
@@ -320,6 +322,7 @@ const FileViewer = ({ file }) => {
     return (
       <div className={styles.markdownShell}>
         <article className={styles.markdownViewer}>
+          {file.slug === TABLOKO.slug && <Tabloko onZoom={setZoomedImage} />}
           <ReactMarkdown
             remarkPlugins={[remarkGfm]}
             components={{

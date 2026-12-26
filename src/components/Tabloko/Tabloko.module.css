@@ -1,0 +1,256 @@
+.showcase {
+  container-type: inline-size;
+  display: grid;
+  align-items: center;
+  font-family: var(--font-poppins), var(--mac-font);
+  color: #f5f2ea;
+  background: #0f1220;
+  background-image:
+    radial-gradient(ellipse at 82% 46%, color-mix(in srgb, var(--accent) 23%, transparent), transparent 49%),
+    radial-gradient(ellipse at 0% 100%, #222548, transparent 53%);
+  overflow: clip;
+}
+
+.full {
+  min-height: 100%;
+}
+
+.embedded {
+  border-radius: 20px;
+  margin-bottom: 26px;
+}
+
+.inner {
+  display: grid;
+  gap: clamp(24px, 4cqw, 46px);
+  width: min(100%, 1120px);
+  margin: auto;
+  padding: clamp(22px, 3.5cqw, 44px) 4.5cqw;
+}
+
+.header, .actions, .showcase button, .showcase .actions a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.header {
+  justify-content: space-between;
+}
+
+.header img {
+  width: clamp(106px, 17cqw, 158px);
+  height: auto;
+}
+
+.showcase button, .showcase .actions a {
+  cursor: pointer;
+  font: 600 13px/1.3 var(--font-poppins), var(--mac-font);
+  border-radius: 13px;
+  min-height: 42px;
+  touch-action: manipulation;
+  transition: background-color 160ms ease, transform 180ms ease;
+}
+
+.showcase :is(a, button):focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.header button {
+  padding: 8px 13px;
+  color: #e2e4fa;
+  border: 1px solid #ffffff2b;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 39fr 57fr;
+  align-items: center;
+  gap: 4%;
+}
+
+.copy h2 {
+  font-size: clamp(25px, 4cqw, 45px);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+.copy h2 span {
+  display: block;
+  color: var(--accent);
+}
+
+.copy p, .caption {
+  font-size: clamp(13px, 1.6cqw, 16px);
+  color: #c5c9df;
+  margin-top: 16px;
+  text-wrap: pretty;
+  line-height: 1.55;
+}
+
+.actions {
+  flex-wrap: wrap;
+  margin-top: 23px;
+  gap: 10px;
+}
+
+.showcase .actions a {
+  padding: 10px clamp(10px, 1.7cqw, 20px);
+  background: #ffffff12;
+  color: #f5f2ea;
+  text-decoration: none;
+  border: 1px solid #ffffff20;
+}
+
+.showcase .actions a:first-child {
+  color: #141322;
+  background: #ffd23f;
+  border-color: transparent;
+}
+
+/* Le plateau et la manette sont à la même échelle dans les deux fenêtres. */
+.devices {
+  position: relative;
+  aspect-ratio: 1.55;
+  isolation: isolate;
+}
+
+.devices::before {
+  content: '';
+  position: absolute;
+  inset: -10% -4%;
+  pointer-events: none;
+  z-index: -1;
+  background: radial-gradient(circle, #ffffff35 1px, transparent 1.4px) 0 0 / 15px 15px;
+  mask-image: radial-gradient(ellipse, #000 40%, transparent 72%);
+}
+
+.devices .tv, .devices .phone {
+  padding: 1.2%;
+  border-radius: 4% / 7%;
+  box-shadow: 0 0 0 1px #ffffff42, 0 16px 28px -8px #0009;
+  background: #06070d;
+  width: 93%;
+}
+
+.devices .phone {
+  position: absolute;
+  width: 24%;
+  right: 1%;
+  bottom: 1%;
+  padding: 1%;
+  border-radius: 15% / 9%;
+  transform: rotate(7deg);
+}
+
+.devices button {
+  cursor: zoom-in;
+}
+
+.tv img, .phone img {
+  width: 100%;
+  height: auto;
+  border-radius: inherit;
+}
+
+.games {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.games button {
+  justify-content: center;
+  min-height: 48px;
+  padding: 8px 4px;
+  font-size: clamp(11px, 1.43cqw, 14px);
+  background: #ffffff0a;
+  border: 1px solid #ffffff18;
+}
+
+.games svg {
+  color: var(--color);
+  flex-shrink: 0;
+}
+
+.games button[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--color) 13%, #0f1220);
+  border-color: var(--color);
+  color: var(--color);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .devices {
+    animation: reveal 320ms ease-out;
+  }
+
+  @keyframes reveal {
+    from { opacity: 0; translate: 0 8px; }
+  }
+
+  @media (hover: hover) {
+    .showcase :is(.header button, .actions a, .games button):hover {
+      transform: translateY(-2px);
+      filter: brightness(1.18);
+    }
+  }
+}
+
+@container (max-width: 720px) {
+  .inner {
+    padding-block: 14px;
+    gap: 18px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .copy {
+    text-align: center;
+    max-width: 440px;
+    margin: auto;
+  }
+
+  .copy img {
+    width: 112px;
+    margin: auto;
+  }
+
+  .copy h2 {
+    font-size: clamp(23px, 6.7cqw, 32px);
+  }
+
+  .copy p, .caption {
+    margin-top: 10px;
+  }
+
+  .actions {
+    margin-top: 15px;
+    justify-content: center;
+  }
+
+  .devices {
+    width: min(100%, 430px);
+    margin: auto;
+  }
+
+  .games {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .games button {
+    min-height: 44px;
+  }
+
+  .header button, .showcase .actions a {
+    font-size: 12px;
+    gap: 4px;
+    padding-inline: 10px;
+  }
+}

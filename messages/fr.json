@@ -150,6 +150,7 @@
     "subtitleBrowser": "Navigateur",
     "subtitleGame": "Jeu",
     "subtitleMaxadev": "maxadev.fr — freelance",
+    "subtitleTabloko": "tabloko.maxadev.fr — jeux d’ambiance",
     "itemSystemSettings": "Réglages Système"
   },
   "lock": {
@@ -232,6 +233,21 @@
     "statusSelected": ", 1 sélectionné",
     "statusAvailable": "214,3 Go disponibles"
   },
+  "tabloko": {
+    "board": "La télé fait le plateau.",
+    "phones": "Vos téléphones font les manettes.",
+    "free": "Gratuit, sans compte ni publicité.",
+    "play": "Jouer",
+    "discover": "Voir les jeux",
+    "project": "Fiche projet",
+    "gallery": "Aperçus des jeux",
+    "tvAlt": "Plateau de {game} sur la télé",
+    "phoneAlt": "Commandes de {game} sur le téléphone",
+    "millions": "Les pions avancent sur la télé. Chaque joueur utilise son téléphone pour acheter des rues et y faire des travaux.",
+    "drawguess": "Léa dessine sur son téléphone. Son dessin apparaît sur la télé et les autres devinent le mot.",
+    "pioche": "La dernière carte jouée apparaît sur la télé. Chacun garde sa main à l’abri des regards sur son téléphone.",
+    "iles": "Tout le monde suit la construction de l’île sur la télé. Les échanges de ressources se négocient sur les téléphones."
+  },
   "safari": {
     "homeUrl": "about:accueil",
     "favReims": "Reims — Plan",
@@ -269,11 +285,12 @@
     "whoamiJobValue": "Ingénieur informatique freelance — MaxaDev",
     "whoamiEducation": "Formation",
     "whoamiEducationValue": "Diplôme d’ingénieur CESI (2025)",
-    "help": "Commandes : whoami, ls, about, contact, linkedin, maxadev, neofetch, snake, clear, easter_egg",
+    "help": "Commandes : whoami, ls, about, contact, linkedin, maxadev, tabloko, neofetch, snake, clear, easter_egg",
     "about": "Je suis Maxence, ingénieur logiciel spécialisé en GenAI, architecture micro-services et DevOps. Actuellement LeadDev IA & DevOps chez ArcelorMittal, freelance via MaxaDev.",
     "easterEgg": "Vous avez trouvé un easter egg ! 🥚 (essayez aussi « snake »)",
     "contact": "Vous pouvez me contacter à contact@maxenceleroux.fr",
     "maxadev": "Freelance & conseil : https://www.maxadev.fr",
+    "tabloko": "Tabloko — jeux entre amis · {url}",
     "snakeStart": "Lancement de snake... Flèches ou ZQSD pour se déplacer, Échap pour quitter.",
     "snakeQuit": "Partie quittée — score : {score}",
     "snakeGameOver": "Game over ! Score final : {score}"

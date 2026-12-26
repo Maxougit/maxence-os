@@ -33,6 +33,7 @@ export default async function Home({ params }) {
   setRequestLocale(locale);
 
   const t = await getTranslations({ locale, namespace: 'cvPage' });
+  const games = await getTranslations({ locale, namespace: 'tabloko' });
   const cv = getCvData(locale);
   const {
     profile,
@@ -240,8 +241,18 @@ export default async function Home({ params }) {
           </h2>
           <ul className="mt-6 space-y-5">
             {orderedProjects.map((project) => (
-              <li key={project.slug}>
-                <h3 className="text-lg font-medium">{project.title}</h3>
+              <li
+                key={project.slug}
+                className={project.icon
+                  ? 'rounded-2xl border border-white/10 bg-linear-to-br from-slate-900 to-teal-950 p-5'
+                  : undefined}
+              >
+                <h3 className="flex items-center gap-3 text-lg font-medium">
+                  {project.icon && (
+                    <Image src={project.icon} alt="" width={40} height={40} className="shrink-0" />
+                  )}
+                  {project.title}
+                </h3>
                 <p className="mt-1 text-sm leading-relaxed text-neutral-400">
                   {projectSummary(project)}
                 </p>
@@ -259,13 +270,23 @@ export default async function Home({ params }) {
                     {project.repository && project.website && (
                       <span className="text-neutral-600"> · </span>
                     )}
+                    {project.playUrl && (
+                      <a
+                        href={project.playUrl}
+                        rel="noopener"
+                        target="_blank"
+                        className="mr-4 mt-2 inline-flex items-center rounded-xl bg-amber-300 px-4 py-2 font-semibold text-slate-950 hover:bg-amber-200"
+                      >
+                        {games('play')} ↗
+                      </a>
+                    )}
                     {project.website && (
                       <a
                         href={project.website}
                         rel="noopener"
                         className="text-blue-400 hover:underline"
                       >
-                        {t('liveSite')}
+                        {project.playUrl ? games('discover') : t('liveSite')}
                       </a>
                     )}
                   </p>

@@ -52,6 +52,14 @@ describe('Desktop window management', () => {
     jest.useRealTimers();
   });
 
+  it('opens the Tabloko shortcut without letting the welcome notification cover Safari', () => {
+    unlockDesktop();
+    fireEvent.click(screen.getByRole('button', { name: 'Tabloko' }));
+    act(() => jest.advanceTimersByTime(1500));
+    expect(screen.getByRole('region', { name: 'Safari' })).toBeInTheDocument();
+    expect(screen.queryByText(messages.notif.welcomeTitle)).not.toBeInTheDocument();
+  });
+
   it('keeps a window open when it is reopened during its closing animation', () => {
     unlockDesktop();
 

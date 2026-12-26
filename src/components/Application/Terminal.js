@@ -2,6 +2,7 @@
 import React from 'react';
 import { useTranslations } from 'next-intl';
 import { useSiteData } from '@/data/SiteDataProvider';
+import { TABLOKO } from '@/data/tabloko';
 import styles from './Terminal.module.css';
 import TerminalSnake from './TerminalSnake';
 
@@ -34,6 +35,7 @@ class Terminal extends React.Component {
       contact: this.contactMe,
       linkedin: this.linkedin,
       maxadev: this.maxadev,
+      tabloko: this.tabloko,
       snake: this.startSnake,
       neofetch: this.neofetch,
       clear: this.clear,
@@ -110,6 +112,7 @@ class Terminal extends React.Component {
   contactMe = () => ({ type: 'text', text: this.props.t('contact') });
   linkedin = () => ({ type: 'text', text: 'https://www.linkedin.com/in/maxence-leroux123/' });
   maxadev = () => ({ type: 'text', text: this.props.t('maxadev') });
+  tabloko = () => ({ type: 'text', text: this.props.t('tabloko', { url: TABLOKO.website }) });
   neofetch = () => ({ type: 'neofetch' });
 
   clear = () => {

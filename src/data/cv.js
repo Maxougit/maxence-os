@@ -1,3 +1,5 @@
+import { TABLOKO } from './tabloko';
+
 export const SITE_URL = 'https://cv.maxenceleroux.fr';
 
 export const profile = {
@@ -177,6 +179,31 @@ des articles est converti puis **assaini côté serveur** avant rendu.
 - Next.js (App Router) + TypeScript + Tailwind CSS
 - SQLite embarqué, rendu Markdown assaini
 - Auto-hébergé et conteneurisé, derrière un reverse proxy`,
+  },
+  {
+    ...TABLOKO,
+    title: 'Tabloko — jeux d’ambiance sur écran partagé',
+    content: `# Tabloko — jeux d’ambiance sur écran partagé
+
+J’ai créé **Tabloko** pour jouer entre amis autour d’une télé. Chacun
+scanne un QR code et utilise son téléphone pour dessiner, voter ou
+jouer ses cartes, sans installer d’application ni créer de compte.
+
+## Un plateau commun, une main par joueur
+Dans **Pioche d’enfer**, tout le monde voit la dernière carte jouée
+sur la télé. Chaque joueur voit sa main sur son téléphone. J’ai séparé
+les règles du jeu de l’affichage pour que ces deux vues restent
+synchronisées à partir d’un même état de partie.
+
+## Si le téléphone qui héberge la partie s’éteint
+Chaque appareil conserve une copie de la partie. Si l’hôte se déconnecte,
+un autre appareil prend le relais. Les joueurs gardent leurs scores
+et reprennent au même tour.
+
+## Choix techniques
+- Moteur de jeu en **TypeScript** et interfaces en **Preact**
+- Connexions directes en **WebRTC** et relais **WebSocket** en Node.js
+- Code de jeu partagé entre le Web, iOS, Android et les applications TV`,
   },
   {
     slug: 'octopus',
@@ -590,6 +617,7 @@ ${profile.description}
 
 — Basé à Reims, France
 — Freelance via MaxaDev : ${profile.website}
+— Tabloko · Jeux entre amis · ${TABLOKO.website}
 — Contact : ${profile.email}
 — LinkedIn : ${profile.linkedin}
 

@@ -3,10 +3,13 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { useTranslations } from 'next-intl';
 import styles from './Safari.module.css';
 import { useSiteData } from '@/data/SiteDataProvider';
+import { TABLOKO } from '@/data/tabloko';
+import Tabloko from '@/components/Tabloko/Tabloko';
 
 /* eslint-disable @next/next/no-img-element */
 
 const MAXADEV_URL = 'https://www.maxadev.fr';
+const TABLOKO_HOST = new URL(TABLOKO.website).hostname;
 // Origines depuis lesquelles on accepte le beacon « prêt » de maxadev
 // (prod + www + dev local sur 3001).
 const MAXADEV_ORIGINS = [
@@ -76,6 +79,10 @@ const FAVORITE_VISUALS = [
     ),
   },
   {
+    id: 'tabloko',
+    bg: `url(${TABLOKO.icon}) center / cover`,
+  },
+  {
     id: 'linkedin',
     bg: 'linear-gradient(135deg,#0a78d0,#0a66c2)',
     icon: (
@@ -109,8 +116,16 @@ const FAVORITE_VISUALS = [
 // plutôt que lus depuis une constante de module.
 const kindOf = (url, home) => {
   if (!url || url === home) return 'home';
-  if (url.includes('linkedin.com')) return 'linkedin';
-  if (url.includes('maxadev')) return 'maxadev';
+  let parsed;
+  try {
+    parsed = new URL(url);
+  } catch {
+    return 'iframe'; // Chemin local, par exemple le PDF du CV.
+  }
+  const { hostname, origin } = parsed;
+  if (hostname === 'linkedin.com' || hostname.endsWith('.linkedin.com')) return 'linkedin';
+  if (hostname === TABLOKO_HOST) return 'tabloko';
+  if (MAXADEV_ORIGINS.includes(origin)) return 'maxadev';
   return 'iframe';
 };
 
@@ -130,7 +145,7 @@ const prettyUrl = (url, home, cvPdfPath, cvPdfLabel) => {
  * démarrage avec favoris, embed réel des sites (MaxaDev, OpenStreetMap, PDF)
  * et carte LinkedIn intégrée (LinkedIn interdit le framing).
  */
-const Safari = ({ initialUrl, navRef, openExternal }) => {
+const Safari = ({ initialUrl, navRef, openExternal, openFile }) => {
   const t = useTranslations('safari');
   const { fs } = useSiteData();
   // URL interne de la page de démarrage : traduite (« about:accueil » /
@@ -250,6 +265,11 @@ const Safari = ({ initialUrl, navRef, openExternal }) => {
 
         {kind === 'linkedin' && <LinkedInView openExternal={openExternal} />}
 
+        {/* Le site Tabloko interdit les iframes. Les parties s'ouvrent dans un vrai onglet. */}
+        {kind === 'tabloko' && (
+          <Tabloko key={reloadKey} onOpenProject={() => openFile(fs.FILES.tabloko)} />
+        )}
+
         {kind === 'maxadev' && (
           <MaxadevFrame key={reloadKey} url={current} openExternal={openExternal} />
         )}
@@ -284,6 +304,7 @@ const StartPage = ({ onOpen }) => {
   // Libellés/URL par identifiant de favori, fusionnés avec l'apparence figée.
   const content = {
     maxadev: { label: 'MaxaDev', url: MAXADEV_URL },
+    tabloko: { label: 'Tabloko', url: TABLOKO.website },
     linkedin: { label: 'LinkedIn', url: cv.profile.linkedin },
     reims: { label: t('favReims'), url: REIMS_MAP },
     cv: { label: t('favCv'), url: fs.FILES.cvPdf.path },

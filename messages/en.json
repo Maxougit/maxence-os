@@ -150,6 +150,7 @@
     "subtitleBrowser": "Browser",
     "subtitleGame": "Game",
     "subtitleMaxadev": "maxadev.fr — freelance",
+    "subtitleTabloko": "tabloko.maxadev.fr — party games",
     "itemSystemSettings": "System Settings"
   },
   "lock": {
@@ -232,6 +233,21 @@
     "statusSelected": ", 1 selected",
     "statusAvailable": "214.3 GB available"
   },
+  "tabloko": {
+    "board": "The TV is your game board.",
+    "phones": "Your phones are the controllers.",
+    "free": "Free to play. No accounts or ads.",
+    "play": "Play",
+    "discover": "Browse games",
+    "project": "Project details",
+    "gallery": "Game previews",
+    "tvAlt": "{game} board on the TV",
+    "phoneAlt": "{game} controls on the phone",
+    "millions": "The pieces move around the board on TV. Each player uses their phone to buy and upgrade streets.",
+    "drawguess": "Léa draws on her phone. Her drawing appears on the TV for everyone else to guess the word.",
+    "pioche": "The TV shows the last card played. Players keep their hands private on their phones.",
+    "iles": "Everyone watches the island take shape on TV. Players trade resources on their phones."
+  },
   "safari": {
     "homeUrl": "about:start",
     "favReims": "Reims — Map",
@@ -269,11 +285,12 @@
     "whoamiJobValue": "Freelance software engineer — MaxaDev",
     "whoamiEducation": "Education",
     "whoamiEducationValue": "CESI engineering degree (2025)",
-    "help": "Commands: whoami, ls, about, contact, linkedin, maxadev, neofetch, snake, clear, easter_egg",
+    "help": "Commands: whoami, ls, about, contact, linkedin, maxadev, tabloko, neofetch, snake, clear, easter_egg",
     "about": "I am Maxence, a software engineer specialized in GenAI, microservices architecture and DevOps. Currently LeadDev AI & DevOps at ArcelorMittal, freelancing via MaxaDev.",
     "easterEgg": "You found an easter egg! 🥚 (also try “snake”)",
     "contact": "You can contact me at contact@maxenceleroux.fr",
     "maxadev": "Freelance & consulting: https://www.maxadev.fr",
+    "tabloko": "Tabloko — party games · {url}",
     "snakeStart": "Starting snake... Arrow keys or WASD to move, Esc to quit.",
     "snakeQuit": "Game quit — score: {score}",
     "snakeGameOver": "Game over! Final score: {score}"

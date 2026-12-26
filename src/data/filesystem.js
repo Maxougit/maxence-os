@@ -1,6 +1,11 @@
 import * as cvFr from './cv';
 import { localeTag } from '@/i18n/config';
 
+// Le tag Perso s'appuie sur les mêmes identifiants dans les deux langues.
+const PERSONAL_PROJECTS = new Set([
+  'tabloko', 'maxence-os', 'homelab-self-hosting', 'kubernetes-vm-lab', 'reefboxos',
+]);
+
 // Chaînes propres au système de fichiers (dossiers, fichiers statiques,
 // gabarit des fiches de publication). Les contenus venant de cv.js sont
 // déjà localisés en amont via getCvData(locale).
@@ -195,6 +200,9 @@ export const buildFileSystem = (cv, locale = 'fr') => {
           id: 110 + index,
           type: 'file',
           extension: 'md',
+          slug: project.slug,
+          icon: project.icon,
+          personal: PERSONAL_PROJECTS.has(project.slug),
           featured: Boolean(project.featured),
           name: project.name,
           content: withProjectLinks(project, s),
