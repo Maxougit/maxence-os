@@ -1,5 +1,5 @@
 # Étape 1: Construire l'application
-FROM node:24-alpine AS builder
+FROM node:24.24.0-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f AS builder
 
 WORKDIR /app
 
@@ -17,7 +17,7 @@ ARG BUILD_NODE_OPTIONS=--max-old-space-size=512
 RUN NEXT_TELEMETRY_DISABLED=1 NODE_OPTIONS="$BUILD_NODE_OPTIONS" npm run build
 
 # Étape 2: Exécuter l'application (build standalone : serveur autonome, sans node_modules complet)
-FROM node:24-alpine
+FROM node:24.24.0-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
 
 WORKDIR /app
 ENV NODE_ENV=production
