@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Maxence Leroux — Ingénieur logiciel & DevOps freelance",
-    "description": "CV interactif de Maxence Leroux, ingénieur informatique freelance (MaxaDev) : GenAI, DevOps, Kubernetes, micro-services. Expériences ArcelorMittal & Stellantis.",
+    "title": "Maxence Leroux — Ingénieur indépendant IA appliquée & DevOps",
+    "description": "CV interactif de Maxence Leroux, fondateur de MaxaDev et ingénieur indépendant : IA appliquée, architecture applicative, DevOps, cybersécurité et applications mobiles.",
     "ogLocale": "fr_FR"
   },
   "cvPage": {
@@ -249,6 +249,11 @@
     "iles": "Tout le monde suit la construction de l’île sur la télé. Les échanges de ressources se négocient sur les téléphones."
   },
   "safari": {
+    "tablokoFrameTitle": "Présentation Tabloko",
+    "tablokoLoading": "Chargement de la présentation Tabloko…",
+    "tablokoFailed": "Présentation en ligne indisponible. Voici la galerie locale.",
+    "tablokoOpenExternal": "Ouvrir Tabloko dans un onglet",
+    "tablokoProject": "Voir la fiche du projet",
     "homeUrl": "about:accueil",
     "favReims": "Reims — Plan",
     "favCv": "CV (PDF)",
@@ -286,7 +291,7 @@
     "whoamiEducation": "Formation",
     "whoamiEducationValue": "Diplôme d’ingénieur CESI (2025)",
     "help": "Commandes : whoami, ls, about, contact, linkedin, maxadev, tabloko, neofetch, snake, clear, easter_egg",
-    "about": "Je suis Maxence, ingénieur logiciel spécialisé en GenAI, architecture micro-services et DevOps. Actuellement LeadDev IA & DevOps chez ArcelorMittal, freelance via MaxaDev.",
+    "about": "Je suis Maxence, fondateur de MaxaDev et ingénieur indépendant : IA appliquée, architecture applicative, DevOps, cybersécurité et applications mobiles.",
     "easterEgg": "Vous avez trouvé un easter egg ! 🥚 (essayez aussi « snake »)",
     "contact": "Vous pouvez me contacter à contact@maxenceleroux.fr",
     "maxadev": "Freelance & conseil : https://www.maxadev.fr",

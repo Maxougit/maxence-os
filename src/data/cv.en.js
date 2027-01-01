@@ -7,9 +7,9 @@ export { SITE_URL };
 
 export const profile = {
   name: 'Maxence Leroux',
-  jobTitle: 'Software Engineer — Freelance (MaxaDev)',
+  jobTitle: 'Independent Engineer — Applied AI & DevOps',
   description:
-    'Software engineer, CESI graduate (2025), freelancing through MaxaDev. Specialized in generative AI, micro-services architecture and DevOps (Kubernetes, CI/CD). Currently AI & DevOps LeadDev engineer at ArcelorMittal Distribution Solutions.',
+    'Founder of MaxaDev and independent engineer, CESI engineering graduate (2025). Consulting and development in applied AI, application architecture, DevOps, cybersecurity and mobile apps.',
   email: 'contact@maxenceleroux.fr',
   linkedin: 'https://www.linkedin.com/in/maxence-leroux123/',
   website: frProfile.website,
@@ -123,14 +123,13 @@ and to scale each service independently.
 −70% processing time per quote, higher reliability and fewer
 human errors.
 
-The same business foundation is exposed as MCP tools and driven
-by conversation in **Octopus** (see the dedicated page).
-
 ## My role
 Lead for application architecture, GenAI and industrialization —
-AI & DevOps LeadDev as a freelancer since Sept. 2025, after
-working there on a master's-level apprenticeship and then a
-fixed-term contract (2024 – 2025).`,
+Lead AI & DevOps Engineer, freelance through MaxaDev from Sept. 2025 to Dec. 2026:
+designed Sales Cockpit to review and correct draft quotes before SAP,
+and deployed microservices to AKS using GitLab CI/CD. Previously, an
+application architecture apprenticeship (Sept. 2024 – Sept. 2025)
+and a generative AI development contract (Jul. – Aug. 2024).`,
   },
   {
     slug: 'maxence-os',
@@ -212,30 +211,19 @@ where they left off.
   {
     slug: 'octopus',
     name: 'Octopus — sales chatbot.md',
-    title: 'Octopus — AI sales agent (MaxaDev)',
+    title: 'Octopus — conversational interface demonstration',
     featured: true,
-    content: `# Octopus — AI sales agent (MaxaDev)
+    content: `# Octopus — conversational interface demonstration
 
-Conversational sales cockpit built on the **Quotes Automation**
-foundation: where the pipeline handles requests received by e-mail
-end to end, Octopus makes those same business services drivable
-through conversation, in self-service.
-
-![Octopus architecture: the cockpit calls an MCP server that exposes the Quotes Automation business services as tools, with interfaces generated inside the chat](/images/projects/octopus-mcp-architecture.en.svg)
-
-_The MCP server exposes the pipeline services as tools; the model picks which ones to call._
+Historical AI-agent demonstration in an illustrative sales scenario.
+It presents a conversational interface, separately from the ArcelorMittal
+professional experience described on the Quotes Automation page. It does
+not establish integration with the customer system or a production deployment.
 
 ## The principle
-The pipeline and the agent share the **same business foundation** —
-customer identification, product search, transformation rules,
-stock, pricing, quotes. What changes is the way it is triggered:
-
-- **Quotes Automation**: a linear chain started by an e-mail
-- **Octopus**: the language model decides for itself which tools
-  to call, in the order the conversation dictates
-
-The tools are exposed through **MCP** and called server-side:
-access tokens never pass through the browser.
+The prototype illustrates tool calls throughout a conversation and interactive
+interfaces rendered in the chat. The demonstration scenario concerns a steel
+product request.
 
 ## The AI understands the request
 "A 6 m IPE 200 beam with a 45° cut on the right": the agent
@@ -261,16 +249,17 @@ exchange. Sensitive calculations — stock, lead time, price — are
 triggered by the code from that cart, never left to the model's
 judgment.
 
-## Outcome
-The foundation industrialized at ArcelorMittal cut quote processing
-time by 70% (see the Quotes Automation page).
+## Demonstration
+The screenshots and video illustrate the prototype interface. The quote
+processing time improvement relates to the ArcelorMittal professional
+experience, presented separately on the Quotes Automation page.
 
 [Watch the video demo ↗](/videos/maxadev-promo.mp4)
 Also available in Finder: Projects → Octopus — demo.mp4.
 
 ## Stack
 - Next.js web app, streaming responses
-- **MCP** server exposing the pipeline's business tools
+- **MCP** tool calls in the demonstration scenario
 - **MCP-UI**: interactive interfaces rendered in an isolated frame
 - Azure OpenAI models, 3D visualization of the cuts`,
   },
@@ -639,7 +628,7 @@ export const skillsData = {
     },
     {
       Name: 'JavaScript / TypeScript',
-      Details: ['React', 'Next.js', 'Vue.js', 'Angular', 'Node.js', 'Express'],
+      Details: ['React', 'Next.js', 'Vue.js', 'Angular', 'Node.js', 'Express', 'OAuth 2.1', 'WebSockets'],
     },
     {
       Name: 'C / C++',
@@ -660,12 +649,27 @@ export const skillsData = {
   ],
   Technologies: [
     {
+      Name: 'Mobile development',
+      Details: ['iOS', 'Swift', 'SwiftUI', 'UIKit', 'Xcode', 'Android SDK', 'Java', 'Gradle', 'WidgetKit', 'XCTest', 'JUnit', 'TestFlight'],
+    },
+    {
+      Name: 'Machine learning',
+      Details: ['Local classification models', 'scikit-learn', 'pandas', 'NumPy', 'Decision trees', 'Random forests', 'Logistic regression', 'SVC', 'SGDClassifier'],
+    },
+    {
+      Name: 'Databases & BI',
+      Details: ['SQL Server', 'PostgreSQL', 'SQLite', 'MongoDB', 'Redis', 'Solr', 'Prisma', 'Power BI', 'ETL', 'Elasticsearch'],
+    },
+    {
       Name: 'Generative AI / LLM',
       Details: [
+        'Local LLMs',
         'Azure OpenAI',
         'Claude',
         'AI agents',
         'Model Context Protocol (MCP)',
+        'Automation',
+        'NLP',
         'Multi-LLM load balancing',
       ],
     },
@@ -679,7 +683,7 @@ export const skillsData = {
     },
     {
       Name: 'CI/CD & DevOps',
-      Details: ['GitLab CI/CD', 'Infrastructure as Code', 'Regression testing'],
+      Details: ['GitLab CI/CD', 'Git', 'Infrastructure as Code', 'Regression testing'],
     },
     {
       Name: 'Messaging & Data',
@@ -737,40 +741,41 @@ export const skillsData = {
   ],
   Experiences: [
     {
-      Name: 'ArcelorMittal Distribution Solutions',
+      Name: 'MaxaDev',
       Details: [
-        'AI & DevOps LeadDev engineer — freelance (since Sept. 2025)',
-        'Lead for application architecture, GenAI and industrialization of the Quotes Automation platform: conversational AI agents, MCP orchestration, Kubernetes AKS, CI/CD, observability',
-        "Master's-level apprenticeship then fixed-term contract — development & application architecture (Jul. 2024 – Sept. 2025)",
-        'Quotes Automation: AI-driven SAP quote automation — Docker micro-services, RabbitMQ, MongoDB, Solr, Azure OpenAI, multi-LLM load balancer, ELK stack',
+        'Founder and freelance software engineer (Aug. 2025 – present)',
+        'Consulting and development: applied AI, application architecture, DevOps, cybersecurity and mobile apps.',
       ],
     },
     {
-      Name: 'MaxaDev — Freelance & consultant',
+      Name: 'ArcelorMittal Distribution Solutions France',
       Details: [
-        'Freelance software engineer and consultant (since Aug. 2025)',
-        'Software consulting and development — maxadev.fr',
+        'Lead AI & DevOps Engineer, freelance through MaxaDev (Sept. 2025 – Dec. 2026)',
+        'Designed Sales Cockpit so sales teams can review and correct draft quotes before creating them in SAP. Deployed microservices to Kubernetes (AKS) using GitLab CI/CD.',
+        'Application architecture apprenticeship (Sept. 2024 – Sept. 2025)',
+        'Built the product search engine for Quote Automation using Azure OpenAI to identify products in emails and attachments. Quote generation time fell from 10 minutes to under 3 minutes.',
+        'Generative AI developer, fixed-term contract (Jul. – Aug. 2024)',
       ],
     },
     {
-      Name: 'STELLANTIS — Innolab Trnava (Slovakia)',
+      Name: 'Stellantis',
       Details: [
-        'Fourth-year engineering internship — web development, AI & industrial process optimization (Sept. 2023 – Feb. 2024)',
-        'Computer vision (YOLOv8, OpenCV), AI-based quality monitoring, Power BI, internal platforms (Portal GD, eKaizen)',
+        'Internship in Trnava, Slovakia (Sept. 2023 – Feb. 2024)',
+        'Digitised factory improvement tracking and prototyped a tool to detect missing parts using YOLOv8.',
       ],
     },
     {
-      Name: "AXON'CABLE — AxoCare (e-health)",
+      Name: 'Axon’ Cable Group',
       Details: [
-        'Third-year internship then fixed-term contract — software developer (Jan. – Jul. 2023)',
-        'INSi interoperability (Carte Vitale / CPS), medical database migration, encryption of sensitive data (ISO 27001), WPF modernization — C#, .NET, SQL, LINQ',
+        'Fixed-term contract (Jun. – Jul. 2023) ; internship (Jan. – Apr. 2023)',
+        'Built a patient identity verification module for AxoCare and migrated medical data with C# and SQL.',
       ],
     },
     {
-      Name: "E.P.S.M.D de l'Aisne",
+      Name: 'EPSMD de l’Aisne – Hospital IT Department',
       Details: [
-        'Second-year internship & fixed-term contract — IT department / DSIO (2021 – 2022)',
-        'Centreon network monitoring, Moodle e-learning platform on Docker, deployment and renewal of the IT hardware fleet',
+        'Internship (Apr. – Jul. 2022) ; fixed-term contract (Jul. 2021)',
+        'Set up network monitoring with Centreon, deployed Moodle using Docker and helped replace hospital workstations.',
       ],
     },
     {

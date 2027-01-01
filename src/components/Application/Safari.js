@@ -1,5 +1,5 @@
 'use client';
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { useTranslations } from 'next-intl';
 import styles from './Safari.module.css';
 import { useSiteData } from '@/data/SiteDataProvider';
@@ -9,7 +9,7 @@ import Tabloko from '@/components/Tabloko/Tabloko';
 /* eslint-disable @next/next/no-img-element */
 
 const MAXADEV_URL = 'https://www.maxadev.fr';
-const TABLOKO_HOST = new URL(TABLOKO.website).hostname;
+const TABLOKO_ORIGIN = new URL(TABLOKO.website).origin;
 // Origines depuis lesquelles on accepte le beacon « prêt » de maxadev
 // (prod + www + dev local sur 3001).
 const MAXADEV_ORIGINS = [
@@ -124,7 +124,14 @@ const kindOf = (url, home) => {
   }
   const { hostname, origin } = parsed;
   if (hostname === 'linkedin.com' || hostname.endsWith('.linkedin.com')) return 'linkedin';
-  if (hostname === TABLOKO_HOST) return 'tabloko';
+  if (origin === TABLOKO_ORIGIN) {
+    // Seule la page publique d’accueil est embarquable. La racine du jeu
+    // et les autres chemins gardent l'aperçu avec liens externes.
+    if (['/decouvrir', '/decouvrir/'].includes(parsed.pathname)) {
+      return 'tabloko-embed';
+    }
+    return 'tabloko';
+  }
   if (MAXADEV_ORIGINS.includes(origin)) return 'maxadev';
   return 'iframe';
 };
@@ -265,9 +272,13 @@ const Safari = ({ initialUrl, navRef, openExternal, openFile }) => {
 
         {kind === 'linkedin' && <LinkedInView openExternal={openExternal} />}
 
-        {/* Le site Tabloko interdit les iframes. Les parties s'ouvrent dans un vrai onglet. */}
+        {/* Seule la page publique d’accueil peut être encadrée. Les parties restent
+            dans un vrai onglet et la galerie locale sert de repli. */}
+        {kind === 'tabloko-embed' && (
+          <TablokoFrame key={reloadKey} onOpenProject={() => openFile?.(fs.FILES.tabloko)} />
+        )}
         {kind === 'tabloko' && (
-          <Tabloko key={reloadKey} onOpenProject={() => openFile(fs.FILES.tabloko)} />
+          <Tabloko key={reloadKey} onOpenProject={() => openFile?.(fs.FILES.tabloko)} />
         )}
 
         {kind === 'maxadev' && (
@@ -351,7 +362,7 @@ const LinkedInView = ({ openExternal }) => {
         <h2 className={styles.liName}>{profile.name}</h2>
         <p className={styles.liHeadline}>{profile.jobTitle}</p>
         <p className={styles.liMeta}>
-          {profile.location} · ArcelorMittal Distribution Solutions · CESI
+          {profile.location} · MaxaDev · CESI
         </p>
         <div className={styles.liActions}>
           <button className={styles.liPrimary} onClick={() => openExternal?.(profile.linkedin)}>
@@ -385,6 +396,82 @@ const LinkedInView = ({ openExternal }) => {
             ))}
           </div>
         </div>
+      </div>
+    </div>
+  );
+};
+
+/**
+ * Véritable vitrine publique Tabloko. Un événement load ne prouve pas qu'un frame
+ * cross-origin a réellement été autorisé : seul le beacon de CETTE fenêtre
+ * à l'origine attendue permet d'afficher l'iframe. En attendant (et en cas
+ * de refus, route absente ou réseau lent), la galerie locale reste utilisable.
+ */
+const TablokoFrame = ({ onOpenProject }) => {
+  const t = useTranslations('safari');
+  const frame = useRef(null);
+  const [status, setStatus] = useState('loading');
+  const [retry, setRetry] = useState(0);
+
+  useEffect(() => {
+    const onMessage = (event) => {
+      if (
+        event.origin === TABLOKO_ORIGIN &&
+        frame.current?.contentWindow &&
+        event.source === frame.current.contentWindow &&
+        event.data?.type === 'tabloko:ready'
+      ) {
+        setStatus('ready');
+      }
+    };
+    window.addEventListener('message', onMessage);
+    const timer = setTimeout(() => {
+      setStatus((current) => (current === 'ready' ? current : 'failed'));
+    }, 4500);
+    return () => {
+      window.removeEventListener('message', onMessage);
+      clearTimeout(timer);
+    };
+  }, [retry]);
+
+  const ready = status === 'ready';
+  return (
+    <div className={styles.tablokoFrameView}>
+      <div className={styles.tablokoFrameBar}>
+        <p role="status" aria-live="polite">
+          {status === 'loading' && t('tablokoLoading')}
+          {status === 'failed' && t('tablokoFailed')}
+          {ready && 'Tabloko'}
+        </p>
+        <div className={styles.tablokoFrameActions}>
+          {status === 'failed' && (
+            <button type="button" className={styles.fallbackGhost} onClick={() => {
+              setStatus('loading');
+              setRetry((n) => n + 1);
+            }}>{t('frameRetry')}</button>
+          )}
+          <a className={styles.tablokoExternal} href={TABLOKO.website} target="_blank" rel="noopener noreferrer">
+            {t('tablokoOpenExternal')} <OpenExt />
+          </a>
+          {ready && onOpenProject && (
+            <button type="button" className={styles.fallbackGhost} onClick={onOpenProject}>{t('tablokoProject')}</button>
+          )}
+        </div>
+      </div>
+      <div className={styles.tablokoFrameBody}>
+        <iframe
+          ref={frame}
+          key={retry}
+          className={`${styles.frame} ${!ready ? styles.tablokoFramePending : ''}`}
+          src={TABLOKO.website}
+          title={t('tablokoFrameTitle')}
+          sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+          allow="camera 'none'; microphone 'none'; geolocation 'none'; payment 'none'; autoplay 'none'; clipboard-write 'none'; web-share 'none'"
+          referrerPolicy="no-referrer"
+          tabIndex={ready ? 0 : -1}
+          aria-hidden={!ready}
+        />
+        {!ready && <Tabloko onOpenProject={onOpenProject} />}
       </div>
     </div>
   );
