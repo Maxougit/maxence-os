@@ -1,6 +1,6 @@
 'use client';
 import React, { useState, useEffect, useCallback, useRef } from 'react';
-import { useLocale, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import styles from './Safari.module.css';
 import { useSiteData } from '@/data/SiteDataProvider';
 import { TABLOKO } from '@/data/tabloko';
@@ -125,9 +125,9 @@ const kindOf = (url, home) => {
   const { hostname, origin } = parsed;
   if (hostname === 'linkedin.com' || hostname.endsWith('.linkedin.com')) return 'linkedin';
   if (origin === TABLOKO_ORIGIN) {
-    // Seule la route de présentation dédiée est embarquable. La racine du jeu
+    // Seule la page publique d’accueil est embarquable. La racine du jeu
     // et les autres chemins gardent l'aperçu avec liens externes.
-    if (['/decouvrir', '/decouvrir/', '/decouvrir/embed', '/decouvrir/embed/'].includes(parsed.pathname)) {
+    if (['/decouvrir', '/decouvrir/'].includes(parsed.pathname)) {
       return 'tabloko-embed';
     }
     return 'tabloko';
@@ -272,7 +272,7 @@ const Safari = ({ initialUrl, navRef, openExternal, openFile }) => {
 
         {kind === 'linkedin' && <LinkedInView openExternal={openExternal} />}
 
-        {/* Seule la présentation dédiée peut être encadrée. Les parties restent
+        {/* Seule la page publique d’accueil peut être encadrée. Les parties restent
             dans un vrai onglet et la galerie locale sert de repli. */}
         {kind === 'tabloko-embed' && (
           <TablokoFrame key={reloadKey} onOpenProject={() => openFile?.(fs.FILES.tabloko)} />
@@ -402,14 +402,13 @@ const LinkedInView = ({ openExternal }) => {
 };
 
 /**
- * Présentation Tabloko dédiée. Un événement load ne prouve pas qu'un frame
+ * Véritable vitrine publique Tabloko. Un événement load ne prouve pas qu'un frame
  * cross-origin a réellement été autorisé : seul le beacon de CETTE fenêtre
  * à l'origine attendue permet d'afficher l'iframe. En attendant (et en cas
  * de refus, route absente ou réseau lent), la galerie locale reste utilisable.
  */
 const TablokoFrame = ({ onOpenProject }) => {
   const t = useTranslations('safari');
-  const locale = useLocale();
   const frame = useRef(null);
   const [status, setStatus] = useState('loading');
   const [retry, setRetry] = useState(0);
@@ -464,9 +463,10 @@ const TablokoFrame = ({ onOpenProject }) => {
           ref={frame}
           key={retry}
           className={`${styles.frame} ${!ready ? styles.tablokoFramePending : ''}`}
-          src={`${TABLOKO.embedUrl}?lang=${locale === 'en' ? 'en' : 'fr'}`}
+          src={TABLOKO.website}
           title={t('tablokoFrameTitle')}
-          sandbox="allow-scripts allow-same-origin"
+          sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+          allow="camera 'none'; microphone 'none'; geolocation 'none'; payment 'none'; autoplay 'none'; clipboard-write 'none'; web-share 'none'"
           referrerPolicy="no-referrer"
           tabIndex={ready ? 0 : -1}
           aria-hidden={!ready}

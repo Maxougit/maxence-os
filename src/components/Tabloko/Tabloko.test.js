@@ -19,14 +19,16 @@ describe.each([['fr', fr], ['en', en]])('Tabloko (%s)', (locale, messages) => {
     </NextIntlClientProvider>
   );
 
-  it('loads the dedicated frame, retains the interactive fallback, and keeps MaxaDev in its own frame', () => {
+  it('loads the real public showcase frame, retains the interactive fallback, and keeps MaxaDev in its own frame', () => {
     const openFile = jest.fn();
     const { container } = renderApp(<Safari openFile={openFile} />);
     fireEvent.click(button('Tabloko'));
     const frame = container.querySelector('iframe');
-    expect(frame).toHaveAttribute('src', `https://tabloko.maxadev.fr/decouvrir/embed/?lang=${locale}`);
-    expect(frame).toHaveAttribute('sandbox', 'allow-scripts allow-same-origin');
+    expect(frame).toHaveAttribute('src', 'https://tabloko.maxadev.fr/decouvrir/');
+    expect(frame).toHaveAttribute('sandbox', 'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox');
     expect(frame).toHaveAttribute('referrerpolicy', 'no-referrer');
+    expect(frame.getAttribute('allow')).toContain("payment 'none'");
+    expect(frame.getAttribute('allow')).toContain("camera 'none'");
     expect(frame).toHaveAttribute('aria-hidden', 'true');
     expect(screen.getByRole('status')).toHaveTextContent(messages.safari.tablokoLoading);
     expect(screen.getByRole('link', { name: messages.safari.tablokoOpenExternal })).toHaveAttribute('href', 'https://tabloko.maxadev.fr/decouvrir/');

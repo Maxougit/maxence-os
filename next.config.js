@@ -40,7 +40,7 @@ const securityHeaders = [
       // 'self' : viewer PDF ; openstreetmap : plan embarqué dans Safari ;
       // maxadev : aperçu du site perso ; Tabloko : uniquement la route dédiée
       // de démonstration, sans autoriser la racine du jeu ni les autres pages.
-      "frame-src 'self' https://www.openstreetmap.org https://maxadev.fr https://www.maxadev.fr https://tabloko.maxadev.fr/decouvrir/embed/",
+      "frame-src 'self' https://www.openstreetmap.org https://maxadev.fr https://www.maxadev.fr https://tabloko.maxadev.fr/decouvrir/",
       "object-src 'none'",
       "base-uri 'self'",
       "form-action 'self'",

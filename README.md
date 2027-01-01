@@ -18,8 +18,6 @@ Copier `.env.example` vers `.env`, renseigner `MAXA_ANALYTICS_HOST=https://t.max
 
 Voir [les commandes de build et les limites pour petits VPS](docs/VPS.md).
 
-## Aperçu Tabloko dans Safari
+## Vitrine Tabloko dans Safari
 
-L’aperçu du site CV est isolé dans `https://tabloko.maxadev.fr/decouvrir/embed/` (FR/EN), distinct du jeu et de ses comptes. Le navigateur intégré ne rend visible l’iframe qu’après réception de `tabloko:ready` depuis cette origine **et** cette fenêtre. Le sandbox n’accorde que scripts et même origine ; le CSP du CV autorise ce chemin précis. En l’absence du point d’entrée dédié ou de son signal de disponibilité, la galerie locale et le lien vers la vitrine publique restent utilisables. Ne pas élargir `frame-ancestors` à l’ensemble de la vitrine ou du jeu.
-
-La route dédiée doit être livrée séparément dans Tabloko avant que l’aperçu interactif puisse être considéré comme disponible en production. Les PDF FR/EN sont les versions V3 validées et servies par les liens existants.
+Le navigateur intégré affiche la véritable vitrine publique `https://tabloko.maxadev.fr/decouvrir/`, sans copie. Le site CV conserve sa propre langue ; la vitrine d’origine conserve son choix de langue natif. Les ancres restent dans la page ; les destinations hors de cette page (langues, jeux, boutiques) s’ouvrent dans un onglet normal lors d’un clic explicite, sans opener ni referrer. Aucun droit de formulaire, de navigation de la fenêtre parente ou d’accès aux capteurs n’est accordé. L’iframe n’est visible qu’après réception de `tabloko:ready` depuis cette origine **et** cette fenêtre. En l’absence du signal ou si le site refuse l’encadrement, la galerie locale et le lien vers la vitrine restent utilisables. Seule la page publique d’accueil est autorisée par le serveur Tabloko ; le jeu et ses autres pages conservent leurs protections. Les PDF FR/EN sont les versions V3 validées et servies par les liens existants.
