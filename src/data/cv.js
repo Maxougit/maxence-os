@@ -4,9 +4,9 @@ export const SITE_URL = 'https://cv.maxenceleroux.fr';
 
 export const profile = {
   name: 'Maxence Leroux',
-  jobTitle: 'Ingénieur informatique — Freelance (MaxaDev)',
+  jobTitle: 'Ingénieur indépendant — IA appliquée & DevOps',
   description:
-    "Ingénieur informatique diplômé du CESI (2025), freelance via MaxaDev. Spécialisé en IA générative, architecture micro-services et DevOps (Kubernetes, CI/CD). Actuellement ingénieur LeadDev IA & DevOps chez ArcelorMittal Distribution Solutions.",
+    "Fondateur de MaxaDev et ingénieur indépendant, diplômé du CESI (2025). Conseil et développement en IA appliquée, architecture applicative, DevOps, cybersécurité et applications mobiles.",
   email: 'contact@maxenceleroux.fr',
   linkedin: 'https://www.linkedin.com/in/maxence-leroux123/',
   website: 'https://www.maxadev.fr',
@@ -120,13 +120,13 @@ en charge chaque service indépendamment.
 −70 % de temps de traitement d'un devis, fiabilité accrue et erreurs
 humaines réduites.
 
-Le même socle métier est exposé en outils MCP et piloté par la
-conversation dans **Octopus** (voir la fiche dédiée).
-
 ## Mon rôle
 Référent architecture applicative, GenAI et industrialisation —
-LeadDev IA & DevOps en freelance depuis sept. 2025, après y avoir
-travaillé en alternance BAC+5 puis CDD (2024 – 2025).`,
+Ingénieur LeadDev IA & DevOps, freelance via MaxaDev de sept. 2025 à déc. 2026 :
+conception de Sales Cockpit pour vérifier et corriger les devis avant SAP,
+et déploiement des microservices sur AKS avec GitLab CI/CD. Auparavant,
+alternance en architecture applicative (sept. 2024 – sept. 2025) et CDD en
+IA générative (juil. – août 2024).`,
   },
   {
     slug: 'maxence-os',
@@ -208,30 +208,20 @@ et reprennent au même tour.
   {
     slug: 'octopus',
     name: 'Octopus — chatbot commercial.md',
-    title: 'Octopus — agent commercial IA (MaxaDev)',
+    title: 'Octopus — démonstration d’interface conversationnelle',
     featured: true,
-    content: `# Octopus — agent commercial IA (MaxaDev)
+    content: `# Octopus — démonstration d’interface conversationnelle
 
-Cockpit commercial conversationnel bâti sur le socle de
-**Quotes Automation** : là où le pipeline traite les demandes reçues
-par e-mail de bout en bout, Octopus rend ces mêmes services métier
-pilotables en conversation, en self-service.
-
-![Architecture d'Octopus : le cockpit appelle un serveur MCP qui expose les services métier de Quotes Automation en outils, avec des interfaces générées dans le chat](/images/projects/octopus-mcp-architecture.svg)
-
-_Le serveur MCP expose en outils les services du pipeline ; le modèle choisit lesquels appeler._
+Fiche historique de démonstration d'un agent IA sur un scénario commercial
+illustratif. Elle présente une interface conversationnelle, distincte de
+l'expérience professionnelle ArcelorMittal décrite dans la fiche Quotes
+Automation. Elle ne constitue pas une preuve d'intégration au système
+client ni de mise en production.
 
 ## Le principe
-Le pipeline et l'agent partagent le **même socle métier** —
-identification client, recherche produit, règles de transformation,
-stock, prix, devis. Ce qui change, c'est la façon de l'actionner :
-
-- **Quotes Automation** : chaîne linéaire déclenchée par un e-mail
-- **Octopus** : le modèle de langage choisit lui-même quels outils
-  appeler, dans l'ordre dicté par la conversation
-
-Les outils sont exposés via **MCP** et appelés côté serveur : les
-jetons d'accès ne transitent jamais par le navigateur.
+Le prototype illustre des appels d'outils au fil de la conversation et
+l'affichage d'interfaces interactives dans le chat. Le scénario de
+présentation concerne une demande de produits en acier.
 
 ## L'IA comprend la demande
 « Une poutre IPE 200 de 6 m, coupée à 45° à droite » : l'agent
@@ -257,16 +247,17 @@ de l'échange. Les calculs sensibles — stock, délai, prix — sont
 déclenchés par le code à partir de ce panier, jamais laissés à
 l'appréciation du modèle.
 
-## Résultat
-Le socle industrialisé chez ArcelorMittal a réduit de 70 % le temps
-de traitement d'un devis (voir la fiche Quotes Automation).
+## Démonstration
+Les captures et la vidéo illustrent l'interface du prototype. Le gain de
+temps sur les devis concerne l'expérience professionnelle ArcelorMittal,
+présentée séparément dans la fiche Quotes Automation.
 
 [Voir la démo vidéo ↗](/videos/maxadev-promo.mp4)
 Également disponible dans le Finder : Projets → Octopus — démo.mp4.
 
 ## Stack
 - Application web Next.js, réponses en streaming
-- Serveur **MCP** exposant les outils métier du pipeline
+- Appels d’outils **MCP** dans le scénario de démonstration
 - **MCP-UI** : interfaces interactives rendues en cadre isolé
 - Modèles Azure OpenAI, visualisation 3D des découpes`,
   },
@@ -636,7 +627,7 @@ export const skillsData = {
     },
     {
       Name: 'JavaScript / TypeScript',
-      Details: ['React', 'Next.js', 'Vue.js', 'Angular', 'Node.js', 'Express'],
+      Details: ['React', 'Next.js', 'Vue.js', 'Angular', 'Node.js', 'Express', 'OAuth 2.1', 'WebSockets'],
     },
     {
       Name: 'C / C++',
@@ -657,12 +648,27 @@ export const skillsData = {
   ],
   Technologies: [
     {
+      Name: 'Développement mobile',
+      Details: ['iOS', 'Swift', 'SwiftUI', 'UIKit', 'Xcode', 'Android SDK', 'Java', 'Gradle', 'WidgetKit', 'XCTest', 'JUnit', 'TestFlight'],
+    },
+    {
+      Name: 'Machine learning',
+      Details: ['Classification en local', 'scikit-learn', 'pandas', 'NumPy', 'Arbres de décision', 'Forêts aléatoires', 'Régression logistique', 'SVC', 'SGDClassifier'],
+    },
+    {
+      Name: 'Bases de données et BI',
+      Details: ['SQL Server', 'PostgreSQL', 'SQLite', 'MongoDB', 'Redis', 'Solr', 'Prisma', 'Power BI', 'ETL', 'Elasticsearch'],
+    },
+    {
       Name: 'IA générative / LLM',
       Details: [
+        'LLM locaux',
         'Azure OpenAI',
         'Claude',
         'Agents IA',
         'Model Context Protocol (MCP)',
+        'Automatisation',
+        'NLP',
         'Load balancing multi-LLM',
       ],
     },
@@ -676,7 +682,7 @@ export const skillsData = {
     },
     {
       Name: 'CI/CD & DevOps',
-      Details: ['GitLab CI/CD', 'Infrastructure as Code', 'Tests de non-régression'],
+      Details: ['GitLab CI/CD', 'Git', 'Infrastructure as Code', 'Tests de non-régression'],
     },
     {
       Name: 'Messaging & Data',
@@ -734,40 +740,41 @@ export const skillsData = {
   ],
   Experiences: [
     {
-      Name: 'ArcelorMittal Distribution Solutions',
+      Name: 'MaxaDev',
       Details: [
-        'Ingénieur LeadDev IA & DevOps — freelance (depuis sept. 2025)',
-        'Référent architecture applicative, GenAI et industrialisation de la plateforme Quotes Automation : agents IA conversationnels, orchestration MCP, Kubernetes AKS, CI/CD, observabilité',
-        'Alternance BAC+5 puis CDD — développement & architecture applicative (juil. 2024 – sept. 2025)',
-        "Quotes Automation : automatisation de devis SAP par IA — micro-services Docker, RabbitMQ, MongoDB, Solr, Azure OpenAI, load balancer multi-LLM, stack ELK",
+        'Fondateur et ingénieur indépendant (depuis août 2025)',
+        'Conseil et développement : IA appliquée, architecture applicative, DevOps, cybersécurité et applications mobiles.',
       ],
     },
     {
-      Name: 'MaxaDev — Freelance & consultant',
+      Name: 'ArcelorMittal Distribution Solutions France',
       Details: [
-        'Ingénieur logiciel et consultant indépendant (depuis août 2025)',
-        'Conseil et développement de logiciels — maxadev.fr',
+        'Ingénieur LeadDev IA & DevOps, freelance via MaxaDev (sept. 2025 – déc. 2026)',
+        'Conception de Sales Cockpit pour vérifier et corriger les devis avant leur création dans SAP. Déploiement des microservices sur Kubernetes (AKS) avec GitLab CI/CD.',
+        'Alternance en architecture applicative (sept. 2024 – sept. 2025)',
+        'Création du moteur de recherche de Quote Automation avec Azure OpenAI pour identifier les produits dans les demandes clients. Un devis en moins de 3 minutes contre 10 en saisie manuelle.',
+        'CDD en développement et IA générative (juil. – août 2024)',
       ],
     },
     {
-      Name: 'STELLANTIS — Innolab Trnava (Slovaquie)',
+      Name: 'Stellantis',
       Details: [
-        'Stage BAC+4 — développement web, IA & optimisation des processus industriels (sept. 2023 – févr. 2024)',
-        'Computer vision (YOLOv8, OpenCV), monitoring IA qualité, Power BI, plateformes internes (Portal GD, eKaizen)',
+        'Stage à Trnava, Slovaquie (sept. 2023 – févr. 2024)',
+        'Numérisation du suivi des améliorations en usine et détection de pièces manquantes avec un prototype fondé sur YOLOv8.',
       ],
     },
     {
-      Name: "AXON'CABLE — AxoCare (e-santé)",
+      Name: "Groupe Axon’ Cable",
       Details: [
-        'Stage BAC+3 puis CDD — développeur logiciels (janv. – juil. 2023)',
-        "Interopérabilité INSi (carte Vitale / CPS), migration de base médicale, chiffrement de données sensibles (ISO 27001), modernisation WPF — C#, .NET, SQL, LINQ",
+        'CDD (juin – juil. 2023) ; stage (janv. – avr. 2023)',
+        'Développement du module de vérification de l’identité des patients dans AxoCare et migration de données médicales en C# et SQL.',
       ],
     },
     {
-      Name: "E.P.S.M.D de l'Aisne",
+      Name: 'EPSMD de l’Aisne – Direction informatique',
       Details: [
-        'Stage BAC+2 & CDD — pôle informatique / DSIO (2021 – 2022)',
-        'Supervision réseau Centreon, plateforme e-learning Moodle sous Docker, déploiement et renouvellement du parc informatique',
+        'Stage (avr. – juil. 2022) ; CDD (juil. 2021)',
+        'Supervision du réseau avec Centreon, déploiement de Moodle sous Docker et renouvellement du parc informatique.',
       ],
     },
     {

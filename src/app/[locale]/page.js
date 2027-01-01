@@ -74,7 +74,6 @@ export default async function Home({ params }) {
           name: 'MaxaDev',
           url: profile.website,
         },
-        { '@type': 'Organization', name: 'ArcelorMittal Distribution Solutions' },
       ],
       knowsLanguage: languages.map((l) => l.name),
       knowsAbout: [
